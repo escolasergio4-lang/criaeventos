@@ -277,6 +277,50 @@ select:focus {
     background: linear-gradient(45deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%);
 }
 
+/* Generate Button - READDED AND ENHANCED */
+.btn-generate {
+    width: 100%;
+    background: var(--primary-btn);
+    background-size: 200% auto;
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.4s ease;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(0, 198, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-generate:hover {
+    background-position: right center;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 198, 255, 0.5);
+}
+
+.btn-generate:active {
+    transform: translateY(-1px);
+}
+
+.btn-generate i {
+    font-size: 1.4rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-generate:hover i {
+    transform: translateX(5px);
+}
+
 /* Force dark autofill */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -503,9 +547,6 @@ input:-webkit-autofill:active {
     font-size: 2rem;
     text-transform: uppercase;
     letter-spacing: 4px;
-    color: #4f46e5;
-    /* Make sure text is visible - user asked for no white background around text? 
-       Using color here. Or solid white. */
     color: #818cf8;
     font-weight: 800;
     margin-bottom: 20px;
@@ -597,57 +638,68 @@ input:-webkit-autofill:active {
     color: #fbbf24;
 }
 
-/* --- MINIMAL STYLE --- */
+/* --- MINIMAL STYLE (Swiss Design) --- */
 .banner-minimal {
-    background: #ffffff;
+    background: #f4f4f5;
+    /* Zinc 100 */
     color: #000;
 }
 
 .banner-minimal .b-content {
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    /* Removing padding from parent to use full bleed if needed, but b-base has padding 80px. */
+    /* Wait, banner-base has padding 80px. Let's keep it. */
 }
 
 .banner-minimal .b-header {
-    border-bottom: 4px solid #000;
+    border-bottom: 8px solid #000;
     padding-bottom: 40px;
 }
 
 .banner-minimal .b-school {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: #666;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #000;
+    margin-bottom: 10px;
 }
 
 .banner-minimal .b-title {
-    font-size: 5rem;
-    font-weight: 900;
-    letter-spacing: -2px;
+    font-family: 'Arial Black', 'Helvetica Black', sans-serif;
+    /* Fallback to heaviest fonts */
+    font-size: 6.5rem;
+    line-height: 0.95;
+    text-transform: uppercase;
     color: #000;
-    margin-top: 10px;
+    letter-spacing: -3px;
+    word-break: break-word;
 }
 
 .banner-minimal .b-body {
-    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 60px 0;
 }
 
 .banner-minimal .b-desc {
-    font-size: 2.5rem;
-    font-weight: 300;
-    line-height: 1.4;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.3;
     color: #333;
+    max-width: 90%;
 }
 
 .banner-minimal .b-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid #000;
+    padding-top: 40px;
 }
 
 .banner-minimal .b-info-block {
@@ -657,15 +709,25 @@ input:-webkit-autofill:active {
 
 .banner-minimal .b-label {
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    color: #999;
+    color: #000;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.banner-minimal .b-label i {
+    font-size: 1rem;
 }
 
 .banner-minimal .b-value {
     font-size: 2rem;
-    font-weight: 600;
+    font-weight: 500;
+    color: #000;
 }
+
 
 /* --- CREATIVE STYLE --- */
 .banner-creative {
