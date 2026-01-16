@@ -332,19 +332,59 @@ button.btn-secondary:hover {
 }
 
 .share-section {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
 }
 
 .share-grid {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     flex-wrap: wrap;
-    margin-top: 10px;
+    margin-top: 15px;
+}
+
+/* Share Buttons - Enhanced */
+button.btn-share,
+a.btn-share {
+    flex: 1 1 120px;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button.btn-share:hover,
+a.btn-share:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-whatsapp {
+    background-color: var(--whatsapp);
+}
+
+.btn-facebook {
+    background-color: var(--facebook);
+}
+
+.btn-instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }
 
 .copy-area {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 20px;
     position: relative;
 }
 
@@ -353,91 +393,105 @@ button.btn-secondary:hover {
     padding-right: 40px;
     font-family: monospace;
     font-size: 0.85rem;
+    background: rgba(0, 0, 0, 0.3);
 }
 
-/* Banner Capture Styles */
+/* Banner Capture Styles - Fixed Layout */
 .banner-capture {
     position: fixed;
     left: -9999px;
     top: 0;
-    width: 800px;
-    height: 800px;
-    /* Square */
-    background: radial-gradient(circle at top right, #2d3748, #0f172a);
-    padding: 40px;
+    width: 1080px;
+    height: 1080px;
+    background: radial-gradient(circle at top right, #334155, #0f172a);
+    padding: 60px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
     color: white;
+    font-family: var(--font-family);
+    z-index: -10;
 }
 
 .banner-content {
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 4px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.03);
-    border-radius: 20px;
+    border-radius: 40px;
     height: 100%;
-    padding: 50px;
+    padding: 80px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(20px);
 }
 
 .banner-decoration {
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 500px;
+    height: 500px;
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     border-radius: 50%;
-    filter: blur(80px);
+    filter: blur(120px);
     opacity: 0.3;
+    z-index: 1;
 }
 
 .banner-decoration.top {
-    top: -100px;
-    right: -100px;
+    top: -200px;
+    right: -200px;
 }
 
 .banner-decoration.bottom {
-    bottom: -100px;
-    left: -100px;
+    bottom: -200px;
+    left: -200px;
+}
+
+.banner-header {
+    position: relative;
+    z-index: 10;
 }
 
 .banner-header h1 {
-    font-size: 3.5rem;
-    line-height: 1.2;
+    font-size: 4rem;
+    line-height: 1.1;
     margin-bottom: 20px;
     background: linear-gradient(to right, #fff, #cbd5e1);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: white;
 }
 
 .banner-info {
-    font-size: 1.8rem;
+    font-size: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 35px;
+    position: relative;
+    z-index: 10;
 }
 
 .banner-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 30px;
 }
 
 .banner-row i {
     color: var(--primary-color);
-    width: 40px;
+    width: 60px;
     text-align: center;
 }
 
 .banner-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 30px;
-    font-size: 1.2rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    padding-top: 40px;
+    font-size: 1.5rem;
     opacity: 0.8;
     text-align: center;
+    position: relative;
+    z-index: 10;
 }

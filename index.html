@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planejador de Eventos Pro</title>
+    <title>Criador de Eventos Escolares</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,27 +30,32 @@
 
     <div class="app-container">
         <header>
-            <h1>Planejador de Eventos</h1>
-            <p class="subtitle">Crie o agendamento perfeito em segundos.</p>
+            <h1>Criador de Eventos Escolares</h1>
+            <p class="subtitle">Organize atividades e reuniões escolares com facilidade.</p>
         </header>
 
         <form id="eventForm">
             <div class="form-grid">
                 <div class="input-group full-width">
+                    <label for="eventSchool">Nome da Escola</label>
+                    <input type="text" id="eventSchool" placeholder="ex: Escola Estadual Monteiro Lobato" required>
+                </div>
+
+                <div class="input-group full-width">
                     <label for="eventTitle">Título do Evento</label>
-                    <input type="text" id="eventTitle" placeholder="ex: Lançamento de Produto 2026" required>
+                    <input type="text" id="eventTitle" placeholder="ex: Reunião de Pais e Mestres" required>
                 </div>
 
                 <div class="input-group full-width">
                     <label for="eventDescription">Descrição</label>
                     <textarea id="eventDescription" rows="3"
-                        placeholder="Adicione detalhes sobre seu evento..."></textarea>
+                        placeholder="Pauta: notas, planejamento anual, etc..."></textarea>
                 </div>
 
                 <div class="input-group full-width">
                     <label for="eventLocation">Localização</label>
                     <div style="position: relative;">
-                        <input type="text" id="eventLocation" placeholder="ex: São Paulo ou Link Online"
+                        <input type="text" id="eventLocation" placeholder="ex: Auditório Principal"
                             style="width: 100%;">
                         <i class="fa-solid fa-location-dot"
                             style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
@@ -70,11 +75,7 @@
                 <div class="input-group full-width">
                     <label for="timezone">Fuso Horário</label>
                     <select id="timezone" required>
-                        <option value="America/Sao_Paulo">Horário de Brasília (Brasília, SP, RJ)</option>
-                        <option value="America/Manaus">Amazonas / Oeste (AMT)</option>
-                        <option value="America/Cuiaba">Mato Grosso / MS (AMT)</option>
-                        <option value="America/Rio_Branco">Acre (ACT)</option>
-                        <option value="America/Noronha">Fernando de Noronha (FNT)</option>
+                        <option value="America/Bahia" selected>Horário da Bahia</option>
                     </select>
                 </div>
             </div>

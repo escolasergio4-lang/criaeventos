@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('eventForm').addEventListener('submit', function (e) {
         e.preventDefault();
 
+        const school = document.getElementById('eventSchool').value;
         const title = document.getElementById('eventTitle').value;
         const description = document.getElementById('eventDescription').value;
         const location = document.getElementById('eventLocation').value;
@@ -41,10 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!date || !time) return;
 
         const eventDateTime = moment.tz(`${date} ${time}`, timezone);
-        const googleCalendarUrl = generateGoogleCalendarUrl(title, description, location, eventDateTime, timezone);
+        const googleCalendarUrl = generateGoogleCalendarUrl(school + " - " + title, description, location, eventDateTime, timezone);
 
         // Prepare Data Object
         const eventData = {
+            school,
             title,
             description,
             location,
@@ -90,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (countdownInterval) clearInterval(countdownInterval);
 
         // Translation and Formatting
-        const shareTitle = `📅 Convite Especial: *${data.title}*`;
+        const shareTitle = `🏫 *${data.school}*\n📅 Convite: *${data.title}*`;
         const shareLoc = `📍 ${data.location || 'Online'}`;
         const shareTime = `🕒 ${data.eventDateTime.format('D [de] MMMM [às] HH:mm')}`;
         const shareLink = `Adicione à agenda: ${data.googleCalendarUrl}`;
@@ -101,7 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = `
             <div class="result-card">
                 <div class="result-header">
-                    <h2 class="result-title">${data.title}</h2>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--secondary-color); margin-bottom: 4px; font-weight: 600;">${data.school}</div>
+                        <h2 class="result-title">${data.title}</h2>
+                    </div>
                     <span style="background: rgba(99, 102, 241, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--primary-color);">
                         ${data.eventDateTime.format('ddd, D MMM')}
                     </span>
@@ -179,12 +184,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="banner-decoration top"></div>
                 <div class="banner-decoration bottom"></div>
                 
-                <div class="banner-header">
-                    <div style="font-size: 1.2rem; color: var(--secondary-color); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;">Convite</div>
-                    <h1>${data.title}</h1>
+                <!-- Generic Image / Icon Wrapper -->
+                <div style="position: absolute; right: 30px; top: 30px; font-size: 8rem; color: rgba(255,255,255,0.05); transform: rotate(15deg);">
+                    <i class="fa-solid fa-graduation-cap"></i>
                 </div>
 
-                <div class="banner-info">
+                <div class="banner-header">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                         <i class="fa-solid fa-graduation-cap" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                         <div style="font-size: 1.4rem; font-weight: bold; color: #fff; letter-spacing: 1px;">${data.school}</div>
+                    </div>
+                    <div style="width: 50px; height: 4px; background: var(--secondary-color); margin-bottom: 20px; border-radius: 2px;"></div>
+                    <h1 style="font-size: 3rem; color: white; text-shadow: 0 4px 10px rgba(0,0,0,0.3); word-wrap: break-word;">${data.title}</h1>
+                </div>
+
+                <div class="banner-info" style="z-index: 2;">
                     <div class="banner-row">
                         <i class="fa-regular fa-calendar"></i>
                         <span>${data.eventDateTime.format('D [de] MMMM [de] YYYY')}</span>
@@ -202,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="banner-footer">
-                    Criado com Planejador de Eventos
+                    Criado com Criador de Eventos Escolares
                 </div>
             </div>
         `;
