@@ -203,6 +203,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             `;
+        } else if (data.style === 'creative') {
+            contentHTML = `
+                <div class="banner-base banner-creative">
+                    <div class="b-content">
+                        <div class="b-school">${data.school}</div>
+                        <div class="b-title">${truncateText(data.title, 60)}</div>
+                        <div class="b-desc">${truncateText(data.description, 100)}</div>
+                        
+                        <div class="b-card">
+                             <div style="font-size:2rem; font-weight:700; color:#6c5ce7;">
+                                <i class="fa-regular fa-calendar-check"></i>
+                             </div>
+                             <div>
+                                 <div style="font-size:1.5rem; font-weight:700; color:#2d3436; line-height:1.2;">${dateStr}</div>
+                                 <div style="font-size:1.2rem; color:#636e72;">${timeStr} • ${data.location || 'Online'}</div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            `;
         } else {
             // Minimal
             contentHTML = `
