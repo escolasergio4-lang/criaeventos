@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Set locale to Portuguese
+    moment.locale('pt-br');
+
     // Set default date to today
     const dateInput = document.getElementById('eventDate');
     const timeInput = document.getElementById('eventTime');
@@ -9,22 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
     dateInput.value = tomorrow.format('YYYY-MM-DD');
     timeInput.value = "09:00";
 
-    // Try to guess user timezone
+    // Try to guess user timezone within the available options
     const userTimezone = moment.tz.guess();
     if (userTimezone) {
-        // Check if the guessed timezone is in the list, if not add it or select nearest
         let optionExists = false;
+        // Simple fuzzy match or exact match
         for (let i = 0; i < timezoneSelect.options.length; i++) {
             if (timezoneSelect.options[i].value === userTimezone) {
                 timezoneSelect.selectedIndex = i;
                 optionExists = true;
                 break;
             }
-        }
-        // If not exists, strict selection or default to first
-        if (!optionExists && userTimezone.includes("Sao_Paulo")) {
-            // force selection if it's brazil
-            timezoneSelect.value = "America/Sao_Paulo";
         }
     }
 
@@ -91,7 +89,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Clear previous interval
         if (countdownInterval) clearInterval(countdownInterval);
 
-        const shareText = encodeURIComponent(`📅 You are invited to *${data.title}*!\n\n📍 ${data.location || 'Online'}\n🕒 ${data.eventDateTime.format('MMMM D, h:mm A')}\n\nAdd to calendar: ${data.googleCalendarUrl}`);
+        // Translation and Formatting
+        const shareTitle = `📅 Convite Especial: *${data.title}*`;
+        const shareLoc = `📍 ${data.location || 'Online'}`;
+        const shareTime = `🕒 ${data.eventDateTime.format('D [de] MMMM [às] HH:mm')}`;
+        const shareLink = `Adicione à agenda: ${data.googleCalendarUrl}`;
+
+        const shareTextBr = encodeURIComponent(`${shareTitle}\n\n${shareLoc}\n${shareTime}\n\n${shareLink}`);
         const shareUrl = encodeURIComponent(data.googleCalendarUrl);
 
         let html = `
@@ -99,14 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="result-header">
                     <h2 class="result-title">${data.title}</h2>
                     <span style="background: rgba(99, 102, 241, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--primary-color);">
-                        ${data.eventDateTime.format('ddd, MMM D')}
+                        ${data.eventDateTime.format('ddd, D MMM')}
                     </span>
                 </div>
 
                 <div class="info-row">
                     <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
                     <div>
-                        <strong>${data.eventDateTime.format('h:mm A')}</strong>
+                        <strong>${data.eventDateTime.format('HH:mm')}</strong>
                         <div style="font-size: 0.85rem; opacity: 0.7;">${data.timezone}</div>
                     </div>
                 </div>
@@ -129,21 +133,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="actions">
                     <a href="${data.googleCalendarUrl}" target="_blank" class="btn-primary" style="text-decoration: none; flex: 1;">
-                        <i class="fa-brands fa-google"></i> Add to Calendar
+                        <i class="fa-brands fa-google"></i> Adicionar ao Google Agenda
                     </a>
                 </div>
 
                 <div class="share-section">
-                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Share Event</p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">Compartilhar Evento</p>
                     <div class="share-grid">
-                        <a href="https://wa.me/?text=${shareText}" target="_blank" class="btn-share btn-whatsapp">
+                        <a href="https://wa.me/?text=${shareTextBr}" target="_blank" class="btn-share btn-whatsapp">
                             <i class="fa-brands fa-whatsapp"></i> WhatsApp
                         </a>
                         <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" class="btn-share btn-facebook">
                             <i class="fa-brands fa-facebook"></i> Facebook
                         </a>
                         <button onclick="downloadBanner()" class="btn-share btn-instagram">
-                            <i class="fa-brands fa-instagram"></i> Post / Download
+                            <i class="fa-brands fa-instagram"></i> Post / Baixar
                         </button>
                     </div>
                 </div>
@@ -176,18 +180,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="banner-decoration bottom"></div>
                 
                 <div class="banner-header">
-                    <div style="font-size: 1.2rem; color: var(--secondary-color); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;">Invitation</div>
+                    <div style="font-size: 1.2rem; color: var(--secondary-color); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;">Convite</div>
                     <h1>${data.title}</h1>
                 </div>
 
                 <div class="banner-info">
                     <div class="banner-row">
                         <i class="fa-regular fa-calendar"></i>
-                        <span>${data.eventDateTime.format('MMMM D, YYYY')}</span>
+                        <span>${data.eventDateTime.format('D [de] MMMM [de] YYYY')}</span>
                     </div>
                     <div class="banner-row">
                         <i class="fa-regular fa-clock"></i>
-                        <span>${data.eventDateTime.format('h:mm A')} (${data.timezone})</span>
+                        <span>${data.eventDateTime.format('HH:mm')} (${data.timezone})</span>
                     </div>
                     ${data.location ? `
                     <div class="banner-row">
@@ -198,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="banner-footer">
-                    Created with Event Planner Pro
+                    Criado com Planejador de Eventos
                 </div>
             </div>
         `;
@@ -212,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!container) return; // safety check
 
         if (duration.asMilliseconds() <= 0) {
-            container.innerHTML = '<div style="width:100%; text-align:center;">Event has started!</div>';
+            container.innerHTML = '<div style="width:100%; text-align:center;">O evento já começou!</div>';
             return;
         }
 
@@ -224,19 +228,19 @@ document.addEventListener('DOMContentLoaded', () => {
         container.innerHTML = `
             <div class="count-box">
                 <span class="count-val">${days}</span>
-                <span class="count-label">Days</span>
+                <span class="count-label">Dias</span>
             </div>
             <div class="count-box">
                 <span class="count-val">${hours}</span>
-                <span class="count-label">Hours</span>
+                <span class="count-label">Horas</span>
             </div>
             <div class="count-box">
                 <span class="count-val">${minutes}</span>
-                <span class="count-label">Mins</span>
+                <span class="count-label">Min</span>
             </div>
              <div class="count-box">
                 <span class="count-val">${seconds}</span>
-                <span class="count-label">Secs</span>
+                <span class="count-label">Seg</span>
             </div>
         `;
     }
@@ -256,20 +260,16 @@ function copyToClipboard(text) {
 function downloadBanner() {
     const banner = document.getElementById('banner-capture-area');
 
-    // Temporarily verify visibility logic for html2canvas
-    // Since it's fixed left -9999px, it is "visible" in the DOM tree, just off screen. 
-    // html2canvas should render it fine.
-
     html2canvas(banner, {
-        backgroundColor: null, // use the CSS background
+        backgroundColor: null,
         scale: 2 // high res
     }).then(canvas => {
         const link = document.createElement('a');
-        link.download = 'event-invite.png';
+        link.download = 'convite-evento.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
     }).catch(err => {
         console.error("Banner generation failed: ", err);
-        alert("Could not generate image. Please try again.");
+        alert("Não foi possível gerar a imagem. Tente novamente.");
     });
 }
