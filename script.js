@@ -28,6 +28,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let countdownInterval;
 
+    let logoDataUrl = null;
+
+    // Handle File Input
+    document.getElementById('schoolLogoFile').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                logoDataUrl = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
     document.getElementById('eventForm').addEventListener('submit', function (e) {
         e.preventDefault();
 
@@ -41,12 +55,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Get selected banner style
         const style = document.querySelector('input[name="bannerStyle"]:checked').value;
+        const font = document.getElementById('fontStyle').value;
+
+        // Check for URL logo if file is not present
+        let finalLogo = logoDataUrl;
+        const urlInput = document.getElementById('schoolLogoUrl').value;
+        if (!finalLogo && urlInput) {
+            finalLogo = urlInput;
+        }
 
         if (!date || !time) return;
 
         const eventDateTime = moment.tz(`${date} ${time}`, timezone);
         const googleCalendarUrl = generateGoogleCalendarUrl(school + " - " + title, description, location, eventDateTime, timezone);
 
+        // Prepare Data Object
         const eventData = {
             school,
             title,
@@ -55,12 +78,18 @@ document.addEventListener('DOMContentLoaded', () => {
             eventDateTime,
             timezone,
             googleCalendarUrl,
-            style
+            style,
+            font,
+            logo: finalLogo
         };
 
+        // Display in UI
         displayResult(eventData);
+
+        // Populate hidden banner for potential download
         createBanner(eventData);
 
+        // Scroll to result
         setTimeout(() => {
             const resultEl = document.getElementById('result');
             resultEl.scrollIntoView({ behavior: 'smooth' });
@@ -162,14 +191,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const dateStr = data.eventDateTime.format('D [de] MMMM');
         const timeStr = data.eventDateTime.format('HH:mm');
 
-        // Logic to switch templates
+        // Logo Logic
+        const getLogoHTML = (styleClass) => {
+            if (data.logo) {
+                return `<img src="${data.logo}" class="banner-logo ${styleClass}" alt="Logo" crossorigin="anonymous">`;
+            } else {
+                return `<i class="fa-solid fa-graduation-cap banner-icon ${styleClass}"></i>`;
+            }
+        };
+
         let contentHTML = '';
+
+        // Wrap content in font class
+        const fontClass = data.font || 'font-outfit';
 
         if (data.style === 'modern') {
             contentHTML = `
-                <div class="banner-base banner-modern">
+                <div class="banner-base banner-modern ${fontClass}">
                     <div class="modern-grid-bg"></div>
                     <div class="b-content">
+                        ${getLogoHTML('modern-icon')}
                         <div class="b-school">${data.school}</div>
                         <div class="b-title">${data.title}</div>
                         <div class="b-desc">${truncateText(data.description, 150)}</div>
@@ -188,9 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         } else if (data.style === 'classic') {
             contentHTML = `
-                <div class="banner-base banner-classic">
+                <div class="banner-base banner-classic ${fontClass}">
                     <div class="b-content">
-                        <i class="fa-solid fa-graduation-cap b-icon"></i>
+                        ${getLogoHTML('classic-icon')}
                         <div class="b-school">${data.school}</div>
                         <div class="b-title">${data.title}</div>
                         <div class="b-desc">"${truncateText(data.description, 120)} "</div>
@@ -203,10 +244,43 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             `;
+        } else if (data.style === 'minimal') {
+            // Minimal (Swiss)
+            contentHTML = `
+                <div class="banner-base banner-minimal ${fontClass}">
+                    <div class="b-content">
+                        <div class="b-header">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                <div class="b-school">${data.school}</div>
+                                ${getLogoHTML('minimal-icon')}
+                            </div>
+                            <div class="b-title">${data.title}</div>
+                        </div>
+                        <div class="b-body">
+                           <div class="b-desc">${data.description}</div>
+                        </div>
+                        <div class="b-footer">
+                             <div class="b-info-block">
+                                <div class="b-label"><i class="fa-regular fa-calendar"></i> Quando</div>
+                                <div class="b-value">${dateStr}<br>${timeStr}</div>
+                             </div>
+                             <div class="b-info-block" style="text-align:right;">
+                                <div class="b-label" style="justify-content:flex-end;"><i class="fa-solid fa-location-dot"></i> Onde</div>
+                                <div class="b-value">${data.location || 'Remoto'}</div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            `;
         } else if (data.style === 'creative') {
             contentHTML = `
-                <div class="banner-base banner-creative">
+                <div class="banner-base banner-creative ${fontClass}">
+                    <div class="creative-bg-1"></div>
+                    <div class="creative-bg-2"></div>
                     <div class="b-content">
+                        <div style="text-align:center; margin-bottom:20px;">
+                             ${getLogoHTML('creative-icon')}
+                        </div>
                         <div class="b-school">${data.school}</div>
                         <div class="b-title">${truncateText(data.title, 60)}</div>
                         <div class="b-desc">${truncateText(data.description, 100)}</div>
@@ -218,31 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
                              <div>
                                  <div style="font-size:1.5rem; font-weight:700; color:#2d3436; line-height:1.2;">${dateStr}</div>
                                  <div style="font-size:1.2rem; color:#636e72;">${timeStr} • ${data.location || 'Online'}</div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        } else {
-            // Minimal
-            contentHTML = `
-                <div class="banner-base banner-minimal">
-                    <div class="b-content">
-                        <div class="b-header">
-                            <div class="b-school">${data.school}</div>
-                            <div class="b-title">${data.title}</div>
-                        </div>
-                        <div class="b-body">
-                           <div class="b-desc">${data.description}</div>
-                        </div>
-                        <div class="b-footer">
-                             <div class="b-info-block">
-                                <div class="b-label">Quando</div>
-                                <div class="b-value">${dateStr}<br>${timeStr}</div>
-                             </div>
-                             <div class="b-info-block" style="text-align:right;">
-                                <div class="b-label">Onde</div>
-                                <div class="b-value">${data.location || 'Remoto'}</div>
                              </div>
                         </div>
                     </div>

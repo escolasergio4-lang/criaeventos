@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;600;800&family=Dancing+Script:wght@600;700&family=Bebas+Neue&display=swap');
+
 :root {
     /* Main Theme Variables - Vibrant & Modern (Mesh/Aurora) */
     --accent-1: #00f260;
@@ -12,10 +15,61 @@
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Outfit', sans-serif;
 
+    /* Font Families */
+    --font-outfit: 'Outfit', sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+    --font-roboto: 'Roboto', sans-serif;
+    --font-montserrat: 'Montserrat', sans-serif;
+    --font-dancing: 'Dancing Script', cursive;
+    --font-bebas: 'Bebas Neue', cursive;
+
     /* Functional Colors */
     --whatsapp: #25D366;
     --facebook: #1877F2;
     --primary-btn: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+}
+
+/* Font Classes */
+.font-outfit {
+    font-family: var(--font-outfit) !important;
+}
+
+.font-playfair {
+    font-family: var(--font-playfair) !important;
+}
+
+.font-roboto {
+    font-family: var(--font-roboto) !important;
+}
+
+.font-montserrat {
+    font-family: var(--font-montserrat) !important;
+}
+
+.font-dancing {
+    font-family: var(--font-dancing) !important;
+}
+
+.font-bebas {
+    font-family: var(--font-bebas) !important;
+    letter-spacing: 2px !important;
+}
+
+/* Font Selector Style */
+.font-selector {
+    background: var(--input-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.font-selector:focus {
+    border-color: #00C6FF;
+    outline: none;
 }
 
 * {
@@ -729,6 +783,62 @@ input:-webkit-autofill:active {
 }
 
 
+/* LOGO STYLES */
+.banner-logo {
+    object-fit: contain;
+    display: block;
+}
+
+/* Modern */
+.modern-icon {
+    position: absolute;
+    right: 50px;
+    top: 50px;
+    height: 120px;
+    width: 120px;
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.2);
+    opacity: 0.8;
+}
+
+.banner-modern .banner-logo {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Classic */
+.classic-icon {
+    height: 180px;
+    width: 180px;
+    font-size: 6rem;
+    color: #fbbf24;
+    margin-bottom: 30px;
+    border-radius: 50%;
+}
+
+.banner-classic .banner-logo {
+    background: transparent;
+}
+
+/* Minimal */
+.minimal-icon {
+    height: 100px;
+    width: 100px;
+    font-size: 4rem;
+    color: #000;
+}
+
+/* Creative */
+.creative-icon {
+    height: 140px;
+    width: 140px;
+    font-size: 6rem;
+    color: #6c5ce7;
+    margin-bottom: 0px;
+    filter: drop-shadow(0 10px 10px rgba(108, 92, 231, 0.2));
+}
+
+
 /* --- CREATIVE STYLE --- */
 .banner-creative {
     background: #FF9A9E;
@@ -736,8 +846,7 @@ input:-webkit-autofill:active {
     color: #2D3436;
 }
 
-.banner-creative::after {
-    content: '';
+.creative-bg-1 {
     position: absolute;
     width: 600px;
     height: 600px;
@@ -749,7 +858,7 @@ input:-webkit-autofill:active {
     opacity: 0.7;
 }
 
-.banner-creative::before {
+.creative-bg-2 {
     content: '';
     position: absolute;
     width: 400px;

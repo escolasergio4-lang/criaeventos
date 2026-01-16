@@ -46,6 +46,22 @@
                         <label for="eventSchool">Nome da Escola</label>
                         <input type="text" id="eventSchool" placeholder="ex: Colégio Anísio Teixeira" required>
                     </div>
+
+                    <div class="input-group">
+                        <label>Logo da Escola (Opcional)</label>
+                        <div class="logo-inputs" style="display: flex; gap: 10px; align-items: center;">
+                            <div style="flex: 1;">
+                                <input type="file" id="schoolLogoFile" accept="image/*" style="padding: 10px;">
+                            </div>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">ou</span>
+                            <div style="flex: 1;">
+                                <input type="url" id="schoolLogoUrl" placeholder="https://..." style="width: 100%;">
+                            </div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">
+                            Deixe em branco para usar o ícone padrão.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="form-section">
@@ -90,6 +106,19 @@
 
                 <div class="form-section">
                     <h3><i class="fa-solid fa-paintbrush"></i> Estilo do Convite</h3>
+
+                    <div class="input-group" style="margin-bottom: 25px;">
+                        <label for="fontStyle">Tipografia do Banner</label>
+                        <select id="fontStyle" class="font-selector">
+                            <option value="font-outfit" selected>Outfit (Moderno Padrão)</option>
+                            <option value="font-playfair">Playfair Display (Clássico/Serifado)</option>
+                            <option value="font-roboto">Roboto (Neutro/Tech)</option>
+                            <option value="font-montserrat">Montserrat (Geométrico/Bold)</option>
+                            <option value="font-dancing">Dancing Script (Manuscrito/Elegante)</option>
+                            <option value="font-bebas">Bebas Neue (Alto/Impacto)</option>
+                        </select>
+                    </div>
+
                     <div class="banner-selector">
                         <label class="radio-card">
                             <input type="radio" name="bannerStyle" value="modern" checked>
