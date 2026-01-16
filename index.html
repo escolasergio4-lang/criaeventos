@@ -23,76 +23,112 @@
 </head>
 
 <body>
-    <div class="background-blur">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+    <div class="app-wrapper">
+        <div class="mesh-background">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
 
-    <div class="app-container">
-        <header>
-            <h1>Criador de Eventos Escolares</h1>
-            <p class="subtitle">Organize atividades e reuniões escolares com facilidade.</p>
-        </header>
-
-        <form id="eventForm">
-            <div class="form-grid">
-                <div class="input-group full-width">
-                    <label for="eventSchool">Nome da Escola</label>
-                    <input type="text" id="eventSchool" placeholder="ex: Escola Estadual Monteiro Lobato" required>
+        <main class="main-content">
+            <header class="app-header">
+                <div class="logo-area">
+                    <i class="fa-solid fa-shapes"></i>
                 </div>
+                <h1>Criador de Eventos <span class="highlight">Escolares</span></h1>
+                <p>Ferramenta de design e organização para instituições de ensino.</p>
+            </header>
 
-                <div class="input-group full-width">
-                    <label for="eventTitle">Título do Evento</label>
-                    <input type="text" id="eventTitle" placeholder="ex: Reunião de Pais e Mestres" required>
-                </div>
-
-                <div class="input-group full-width">
-                    <label for="eventDescription">Descrição</label>
-                    <textarea id="eventDescription" rows="3"
-                        placeholder="Pauta: notas, planejamento anual, etc..."></textarea>
-                </div>
-
-                <div class="input-group full-width">
-                    <label for="eventLocation">Localização</label>
-                    <div style="position: relative;">
-                        <input type="text" id="eventLocation" placeholder="ex: Auditório Principal"
-                            style="width: 100%;">
-                        <i class="fa-solid fa-location-dot"
-                            style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+            <form id="eventForm" class="modern-form">
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-school"></i> Detalhes da Instituição</h3>
+                    <div class="input-group">
+                        <label for="eventSchool">Nome da Escola</label>
+                        <input type="text" id="eventSchool" placeholder="ex: Colégio Anísio Teixeira" required>
                     </div>
                 </div>
 
-                <div class="input-group">
-                    <label for="eventDate">Data</label>
-                    <input type="date" id="eventDate" required>
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-pen-fancy"></i> Sobre o Evento</h3>
+                    <div class="input-group">
+                        <label for="eventTitle">Título do Evento</label>
+                        <input type="text" id="eventTitle" placeholder="ex: Feira de Ciências 2026" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="eventDescription">Descrição / Pauta</label>
+                        <textarea id="eventDescription" rows="4"
+                            placeholder="Descreva os objetivos, atrações ou pauta da reunião..."></textarea>
+                    </div>
                 </div>
 
-                <div class="input-group">
-                    <label for="eventTime">Horário</label>
-                    <input type="time" id="eventTime" required>
+                <div class="form-section">
+                    <h3><i class="fa-regular fa-calendar-check"></i> Quando e Onde</h3>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label for="eventDate">Data</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="eventTime">Horário</label>
+                            <input type="time" id="eventTime" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="eventLocation">Localização</label>
+                        <input type="text" id="eventLocation" placeholder="ex: Ginásio de Esportes">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="timezone">Fuso Horário</label>
+                        <select id="timezone" required>
+                            <option value="America/Bahia" selected>Horário da Bahia (UTC-3)</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="input-group full-width">
-                    <label for="timezone">Fuso Horário</label>
-                    <select id="timezone" required>
-                        <option value="America/Bahia" selected>Horário da Bahia</option>
-                    </select>
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-paintbrush"></i> Estilo do Convite</h3>
+                    <div class="banner-selector">
+                        <label class="radio-card">
+                            <input type="radio" name="bannerStyle" value="modern" checked>
+                            <div class="card-content">
+                                <span class="bg-preview modern-preview"></span>
+                                <span>Moderno</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="bannerStyle" value="classic">
+                            <div class="card-content">
+                                <span class="bg-preview classic-preview"></span>
+                                <span>Clássico</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="bannerStyle" value="minimal">
+                            <div class="card-content">
+                                <span class="bg-preview minimal-preview"></span>
+                                <span>Minimalista</span>
+                            </div>
+                        </label>
+                    </div>
                 </div>
+
+                <button type="submit" class="btn-generate">
+                    <span>Gerar Convite e Agenda</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div id="result">
+                <!-- Content injected via JS -->
             </div>
-
-            <button type="submit" class="btn-primary">
-                <i class="fa-solid fa-calendar-plus" style="margin-right: 8px;"></i> Criar Evento
-            </button>
-        </form>
-
-        <div id="result">
-            <!-- Content injected via JS -->
-        </div>
-
-        <!-- Hidden Banner Container for Image Generation -->
-        <div id="banner-capture-area" class="banner-capture">
-            <!-- Content injected via JS -->
-        </div>
+        </main>
+    </div> <!-- Hidden Banner Container for Image Generation -->
+    <div id="banner-capture-area" class="banner-capture">
+        <!-- Content injected via JS -->
+    </div>
     </div>
 
     <script src="script.js"></script>
